@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="loading-overlay" class="hidden">
+        <div class="spinner"></div>
+        <p>Syncing Data...</p>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Task Manager</h1>
+            <div class="header-actions">
+                <button id="dark-mode-toggle">Theme</button>
+                <button id="export-btn">Export</button>
+            </div>
+        </header>
+
+        <section class="stats-bar">
+            <div class="stat-card"><span>Total</span><b id="count-total">0</b></div>
+            <div class="stat-card"><span>Pending</span><b id="count-pending">0</b></div>
+            <div class="stat-card"><span>Done</span><b id="count-completed">0</b></div>
+        </section>
+
+        <section class="controls">
+            <form id="task-form">
+                <input type="text" id="task-input" placeholder="New task..." required>
+                <select id="category-select"></select>
+                <select id="priority-select">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                </select>
+                <button type="submit" id="add-btn">Add</button>
+            </form>
+            <div class="filters">
+                <input type="text" id="search-input" placeholder="Search...">
+                <select id="filter-category"><option value="All">All</option></select>
+            </div>
+        </section>
+
+        <ul id="task-list"></ul>
+    </div>
+    <div id="notification-container"></div>
+    <script src="script.js"></script>
+</body>
+</html>

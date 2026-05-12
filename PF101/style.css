@@ -1,0 +1,447 @@
+/* =========================
+   GOOGLE FONT
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+/* =========================
+   MODERN LIGHT THEME
+========================= */
+:root {
+    --bg: #f1f5f9;
+    --card: rgba(255, 255, 255, 0.85);
+    --text: #0f172a;
+    --text-light: #64748b;
+
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+
+    --danger: #ef4444;
+    --success: #22c55e;
+    --warning: #f59e0b;
+
+    --border: rgba(148, 163, 184, 0.2);
+
+    --shadow:
+        0 10px 30px rgba(15, 23, 42, 0.08);
+
+    --input-bg: rgba(248, 250, 252, 0.8);
+
+    --glass-blur: blur(16px);
+}
+
+/* =========================
+   DARK MODE
+========================= */
+body.dark-mode {
+    --bg: #020617;
+
+    --card: rgba(15, 23, 42, 0.85);
+
+    --text: #f8fafc;
+    --text-light: #cbd5e1;
+
+    --border: rgba(255, 255, 255, 0.08);
+
+    --shadow:
+        0 10px 30px rgba(0, 0, 0, 0.4);
+
+    --input-bg: rgba(30, 41, 59, 0.7);
+}
+
+/* =========================
+   GLOBAL
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    padding: 30px;
+
+    font-family: 'Poppins', sans-serif;
+    color: var(--text);
+
+    background:
+        radial-gradient(circle at top left, rgba(99,102,241,0.15), transparent 35%),
+        radial-gradient(circle at bottom right, rgba(168,85,247,0.12), transparent 35%),
+        var(--bg);
+
+    transition:
+        background 0.35s ease,
+        color 0.35s ease;
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+.container {
+    max-width: 900px;
+    margin: auto;
+
+    padding: 32px;
+
+    background: var(--card);
+    backdrop-filter: var(--glass-blur);
+
+    border: 1px solid var(--border);
+
+    border-radius: 28px;
+
+    box-shadow: var(--shadow);
+
+    transition: 0.3s ease;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+h1,
+h2 {
+    margin-bottom: 20px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.3rem;
+    color: var(--text-light);
+}
+
+/* =========================
+   INPUTS
+========================= */
+input,
+select,
+textarea {
+    width: 100%;
+
+    padding: 15px 18px;
+    margin-bottom: 16px;
+
+    border-radius: 16px;
+    border: 1px solid var(--border);
+
+    background: var(--input-bg);
+    color: var(--text);
+
+    font-size: 15px;
+    font-family: inherit;
+
+    transition: 0.25s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: var(--primary);
+
+    box-shadow:
+        0 0 0 4px rgba(99,102,241,0.18);
+}
+
+/* =========================
+   TASK LIST
+========================= */
+#task-list {
+    margin-top: 10px;
+}
+
+/* =========================
+   TASK ITEM
+========================= */
+.task-item {
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    padding: 18px;
+    margin-bottom: 18px;
+
+    border-radius: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    box-shadow: var(--shadow);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+}
+
+/* =========================
+   TASK CONTENT
+========================= */
+.task-text {
+    flex: 1;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.task-item.completed .task-text {
+    text-decoration: line-through;
+    opacity: 0.55;
+}
+
+/* =========================
+   PRIORITY COLORS
+========================= */
+.priority-High {
+    border-left: 6px solid var(--danger);
+}
+
+.priority-Medium {
+    border-left: 6px solid var(--warning);
+}
+
+.priority-Low {
+    border-left: 6px solid var(--success);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+button {
+    border: none;
+    cursor: pointer;
+
+    padding: 12px 18px;
+
+    border-radius: 14px;
+
+    font-weight: 600;
+    font-size: 14px;
+
+    transition:
+        transform 0.2s ease,
+        opacity 0.2s ease,
+        background 0.2s ease;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 46px;
+}
+
+/* Hover Animation */
+button:hover {
+    transform: translateY(-2px);
+}
+
+/* Click Effect */
+button:active {
+    transform: scale(0.97);
+}
+
+/* =========================
+   ADD BUTTON
+========================= */
+#add-btn {
+    width: 100%;
+
+    background: linear-gradient(
+        135deg,
+        var(--primary),
+        #8b5cf6
+    );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px rgba(99,102,241,0.25);
+}
+
+#add-btn:hover {
+    background: linear-gradient(
+        135deg,
+        var(--primary-hover),
+        #7c3aed
+    );
+}
+
+/* =========================
+   DELETE BUTTON
+========================= */
+.delete-btn {
+    background: var(--danger);
+    color: white;
+}
+
+.delete-btn:hover {
+    opacity: 0.9;
+}
+
+/* =========================
+   THEME TOGGLE
+========================= */
+#theme-toggle {
+    margin-bottom: 24px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    color: var(--text);
+
+    backdrop-filter: var(--glass-blur);
+}
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+#notification-container {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+
+    z-index: 999;
+}
+
+.notification {
+    min-width: 250px;
+
+    padding: 16px 20px;
+    margin-top: 12px;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+
+    border-radius: 16px;
+
+    color: var(--text);
+
+    box-shadow: var(--shadow);
+
+    backdrop-filter: var(--glass-blur);
+
+    animation: slideIn 0.35s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(120%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* =========================
+   LOADING OVERLAY
+========================= */
+#loading-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.55);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    color: white;
+
+    z-index: 1000;
+
+    backdrop-filter: blur(6px);
+}
+
+.spinner {
+    width: 60px;
+    height: 60px;
+
+    border-radius: 50%;
+
+    border: 5px solid rgba(255,255,255,0.15);
+    border-top-color: var(--primary);
+
+    animation: spin 1s linear infinite;
+
+    margin-bottom: 14px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================
+   HIDDEN
+========================= */
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--primary);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+
+    body {
+        padding: 16px;
+    }
+
+    .container {
+        padding: 22px;
+        border-radius: 22px;
+    }
+
+    .task-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}
